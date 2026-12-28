@@ -184,9 +184,10 @@
       align-items: center;
       gap: 14px;
       padding: 22px 40px;
-      font-size: clamp(21px, 3.1vw, 33px);
-      font-weight: 400;
-      color: var(--home-line);
+      font-size: clamp(23px, 3.1vw, 33px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #000;
       text-decoration: none;
       border-bottom: 1.5px solid var(--home-line);
       transition: background 0.18s ease, padding-left 0.18s ease;
@@ -311,7 +312,7 @@
     .body-copy { margin-top: 8px; }
 
     .body-copy p {
-      font-size: 19px;
+      font-size: 22px;
       line-height: 1.75;
       color: var(--body-ink);
       letter-spacing: -0.1px;
@@ -328,7 +329,7 @@
     }
 
     .body-copy h2 {
-      font-size: 27px;
+      font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.25;
@@ -408,37 +409,13 @@
       aspect-ratio: 16 / 13;
     }
     .img-caption {
-      font-size: 13px;
+      font-size: 16px;
       font-style: italic;
       color: var(--mid);
       text-align: center;
       margin-bottom: 40px;
     }
 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--dark);
-      height: 180px;
-      box-sizing: border-box;
-      padding: 0 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      border-radius: 24px 24px 0 0;
-    }
-    footer a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      opacity: 0.7;
-      transition: opacity 0.2s;
-    }
-    footer a:hover { opacity: 1; }
-    footer .sep { color: rgba(255,255,255,0.3); font-size: 13px; }
 
     /* ── LIGHTBOX ── */
     .cover-slot img, .img-slot img {
@@ -509,11 +486,10 @@
       .hero-sub { font-size: clamp(18px, 5vw, 28px); }
       .article { padding: 40px 20px 48px; }
       .lede::first-letter { font-size: 54px; }
-      .body-copy p { font-size: 18px; line-height: 1.6; }
-      .body-copy h2 { font-size: 23px; margin: 44px 0 18px; }
+      .body-copy p { font-size: 20px; line-height: 1.55; }
+      .body-copy h2 { font-size: 27px; margin: 44px 0 18px; }
       .lightbox { padding: 20px; }
       .lightbox-close { top: 12px; right: 12px; width: 38px; height: 38px; font-size: 18px; }
-      footer { padding: 0 20px; gap: 16px; border-radius: 16px 16px 0 0; }
     }
   </style>
 </head>
@@ -677,13 +653,7 @@
     </a>
   </nav>
 
-  <footer>
-    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-    <span class="sep">|</span>
-    <a href="#">CV</a>
-    <span class="sep">|</span>
-    <a href="index.html" data-i18n="footer-more">Más proyectos</a>
-  </footer>
+  <div class="site-footer" role="contentinfo"></div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
@@ -740,8 +710,7 @@
         'img4-caption': 'From dozens of How Might We statements to a prioritization matrix with owners assigned.',
         'p13': 'The umbrella initiative became <strong>Customer 360</strong>. Under that vision, we grouped both existing projects and the new ideas that emerged during the workshop, creating a common strategy for continuously learning about our users and enabling future personalized experiences.',
         'p14': 'We started by trying to improve a recommendation widget. We ended up laying the foundations for any personalized experience the company might want to build in the future.',
-        'p15': 'I like to think that <strong>Customer 360</strong> ended up reflecting the way I approach design. I spend my work constantly learning from people to create experiences that feel simple. Customer 360 was doing exactly the same thing, but at scale.',
-        'footer-more': 'More projects'
+        'p15': 'I like to think that <strong>Customer 360</strong> ended up reflecting the way I approach design. I spend my work constantly learning from people to create experiences that feel simple. Customer 360 was doing exactly the same thing, but at scale.'
       },
       es: {
         'nav-prev': 'Proyecto anterior',
@@ -775,12 +744,12 @@
         'img4-caption': 'De decenas de How Might We a una matriz de priorización con dueños asignados.',
         'p13': 'El proyecto paraguas se llamó <strong>Customer 360</strong>. Bajo esa iniciativa agrupamos tanto proyectos que ya estaban en marcha como otros que surgieron durante el workshop, creando una estrategia común para aprender de nuestros usuarios y habilitar futuras experiencias personalizadas.',
         'p14': 'Empezamos intentando mejorar una recomendación. Terminamos construyendo la base para construir cualquier experiencia personalizada que la empresa quisiera crear en el futuro.',
-        'p15': 'Me gusta pensar que Customer 360 terminó reflejando también mi forma de trabajar. Yo aprendo constantemente de las personas para diseñar experiencias que se sientan simples. Customer 360 hacía exactamente lo mismo, pero a escala.',
-        'footer-more': 'Más proyectos'
+        'p15': 'Me gusta pensar que Customer 360 terminó reflejando también mi forma de trabajar. Yo aprendo constantemente de las personas para diseñar experiencias que se sientan simples. Customer 360 hacía exactamente lo mismo, pero a escala.'
       }
     };
   </script>
   <script src="i18n.js"></script>
+  <script src="footer.js"></script>
 
   <script>
     (function () {

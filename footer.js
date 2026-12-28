@@ -2,7 +2,7 @@
    Uso: <div class="site-footer" role="contentinfo"></div> + <script src="footer.js"></script> */
 (function () {
   var MAIL = 'hello@martina.com.ar';
-  var CV = 'assets/martina-hirschler-cv.pdf';
+  var CV = new URL('assets/martina-hirschler-cv.pdf', document.currentScript.src).href;
   var LINKEDIN = 'https://www.linkedin.com/in/heymarts';
   var TXT = {
     en: { cv: 'Download CV', copy: 'Copy ' + MAIL, done: MAIL + ' copied to your clipboard' },

@@ -1147,17 +1147,6 @@
         a.addEventListener('click', closeMenu);
       });
 
-      /* lang-switch propio del panel (solo visible en mobile, ver CSS) — i18n.js
-         solo cablea automáticamente el primero que encuentra en el documento
-         (el de la topbar), así que este lo cableamos a mano. */
-      var sideMenuLangSwitch = document.getElementById('sideMenuLangSwitch');
-      if (sideMenuLangSwitch) {
-        sideMenuLangSwitch.querySelectorAll('button[data-lang]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            if (window.setLang) window.setLang(btn.getAttribute('data-lang'));
-          });
-        });
-      }
     })();
 
     /* ── --doc-w: ancho real del documento (sin scrollbar), para anclar las 3 fotos de los bordes a la pantalla ── */

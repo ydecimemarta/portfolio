@@ -2,31 +2,65 @@
   var STORAGE_KEY = 'lang';
   var SUPPORTED = ['en', 'es'];
 
+  // Direcciones: en el sitio publicado el inglés va sin nada (martina.com.ar/lutz) y el
+  // español lleva /es adelante (martina.com.ar/es/lutz). Las páginas de la carpeta es/ sólo
+  // cargan la original (ver es-loader.js). Fuera del dominio (abriendo los archivos en la
+  // compu, por ejemplo) no hay direcciones cortas: ahí se sigue usando ?lang=.
+  var PRETTY = /(^|\.)martina\.com\.ar$/.test(window.location.hostname);
+
+  function isEsPath(path) { return /^\/es(\/|$)/.test(path); }
+
+  function prettyPath(path, lang) {
+    var page = path.replace(/^\/es(?=\/|$)/, '').replace(/^\//, '').replace(/\.html?$/i, '')
+      .replace(/-mobile$/, ''); // en el celu se llega a la versión -mobile sola, no hace falta mostrarlo
+    if (page === 'index') page = '';
+    if (lang === 'es') return page ? '/es/' + page : '/es';
+    return '/' + page;
+  }
+
   function getUrlLang() {
     var v = new URLSearchParams(window.location.search).get('lang');
-    return SUPPORTED.indexOf(v) !== -1 ? v : null;
+    if (SUPPORTED.indexOf(v) !== -1) return v; // links viejos con ?lang=
+    return PRETTY && isEsPath(window.location.pathname) ? 'es' : null;
   }
 
   function getLang() {
     var urlLang = getUrlLang();
     if (urlLang) return urlLang;
+    // sin /es es inglés; la excepción es un link viejo (?lang=es) que en el celu redirigió a -mobile
+    if (PRETTY) return /-mobile/.test(window.location.pathname) && /[?&]lang=es/.test(document.referrer) ? 'es' : 'en';
     var saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     return SUPPORTED.indexOf(saved) !== -1 ? saved : 'en';
+  }
+
+  // al pasar de /lutz a /es/lutz cambia la "carpeta": se fijan antes las rutas relativas
+  // para que las imágenes que todavía no cargaron no se rompan
+  function pinRelativeUrls() {
+    var els = document.querySelectorAll('img[src], source[src], video[src], a[href]');
+    for (var i = 0; i < els.length; i++) {
+      var attr = els[i].hasAttribute('src') ? 'src' : 'href';
+      var raw = els[i].getAttribute(attr);
+      if (!raw || /^(#|\/|[a-z][a-z0-9+.-]*:)/i.test(raw)) continue;
+      els[i].setAttribute(attr, new URL(raw, window.location.href).pathname + (raw.match(/[?#].*$/) || [''])[0]);
+    }
   }
 
   // Keeps the address bar itself consistent with the active language, so a
   // copied link always reopens in the language it was copied from.
   function syncUrl(lang) {
     var url = new URL(window.location.href);
-    if (url.searchParams.get('lang') === lang) return;
-    url.searchParams.set('lang', lang);
-    try { window.history.replaceState(null, '', url); } catch (e) {}
+    if (PRETTY) {
+      url.searchParams.delete('lang');
+      url.pathname = prettyPath(url.pathname, lang);
+    } else {
+      url.searchParams.set('lang', lang);
+    }
+    if (url.href === window.location.href) return;
+    try { window.history.replaceState(window.history.state, '', url); } catch (e) {}
   }
 
-  // Same-site .html links need the current language threaded through them —
-  // this is a static multi-page site, not an SPA, so every internal <a> has
-  // to carry ?lang= itself for navigation to stay in the chosen language.
+  // Same-site page links carry the current language, so navigation stays in it.
   function propagateLangToLinks(lang) {
     var anchors = document.querySelectorAll('a[href]');
     for (var i = 0; i < anchors.length; i++) {
@@ -35,8 +69,14 @@
       var url;
       try { url = new URL(raw, window.location.href); } catch (e) { continue; }
       if (url.origin !== window.location.origin) continue;
-      if (!/\.html?$/i.test(url.pathname)) continue;
-      url.searchParams.set('lang', lang);
+      if (PRETTY) {
+        if (/\.[a-z0-9]+$/i.test(url.pathname) && !/\.html?$/i.test(url.pathname)) continue; // assets
+        url.searchParams.delete('lang');
+        url.pathname = prettyPath(url.pathname, lang);
+      } else {
+        if (!/\.html?$/i.test(url.pathname)) continue;
+        url.searchParams.set('lang', lang);
+      }
       anchors[i].setAttribute('href', url.pathname + url.search + url.hash);
     }
   }
@@ -96,8 +136,12 @@
   // one already exists in the DOM, wire it up in place rather than injecting
   // a second one.
   function injectSwitcher() {
-    var existing = document.querySelector('.lang-switch');
-    if (existing) { wireSwitcherButtons(existing); return; }
+    // Puede haber más de uno (la home tiene el de la topbar y el del menú): se cablean todos.
+    var existing = document.querySelectorAll('.lang-switch');
+    if (existing.length) {
+      for (var i = 0; i < existing.length; i++) wireSwitcherButtons(existing[i]);
+      return;
+    }
     var el = document.createElement('div');
     el.className = 'lang-switch';
     el.setAttribute('role', 'group');
@@ -120,7 +164,9 @@
     for (var j = 0; j < buttons.length; j++) {
       var isActive = buttons[j].getAttribute('data-lang') === lang;
       buttons[j].classList.toggle('active', isActive);
+      buttons[j].setAttribute('aria-pressed', isActive);
     }
+    if (PRETTY) pinRelativeUrls();
     propagateLangToLinks(lang);
     syncUrl(lang);
     // lets pages react to a language change (e.g. re-run a masonry layout

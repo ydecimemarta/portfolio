@@ -10,7 +10,8 @@
   function getLang() {
     var urlLang = getUrlLang();
     if (urlLang) return urlLang;
-    var saved = localStorage.getItem(STORAGE_KEY);
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     return SUPPORTED.indexOf(saved) !== -1 ? saved : 'en';
   }
 
@@ -20,7 +21,7 @@
     var url = new URL(window.location.href);
     if (url.searchParams.get('lang') === lang) return;
     url.searchParams.set('lang', lang);
-    window.history.replaceState(null, '', url);
+    try { window.history.replaceState(null, '', url); } catch (e) {}
   }
 
   // Same-site .html links need the current language threaded through them —
@@ -128,7 +129,7 @@
   }
 
   function setLang(lang) {
-    localStorage.setItem(STORAGE_KEY, lang);
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
     applyLang(lang);
   }
 

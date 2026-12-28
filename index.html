@@ -181,11 +181,11 @@
       transform: translateY(-50%);
       z-index: 1;            /* debajo de las fotos: al apilarse lo tapan */
       text-align: center;
-      font-size: clamp(24px, 3.6vw, 46px);
+      font-size: clamp(32px, 4.2vw, 56px);
       /* mismo peso/interletra que .hero-title de los case studies (800 / -3px), pero en negro en vez de blanco */
       font-weight: 800;
       letter-spacing: -3px;
-      line-height: 1.22;
+      line-height: 1.16;
       /* oculto hasta que el JS envuelve las palabras y lo revela — si no, un cambio de idioma
          (que reemplaza el innerHTML y vuelve a armar los spans) se ve como un blink de texto plano
          antes de que arranque el reveal; mismo criterio que .s2-headline */
@@ -201,7 +201,7 @@
         reveal-word-blur 1.2s calc(var(--delay, 0s) + .2s) cubic-bezier(.75, 0, .25, 1) forwards;
     }
     @keyframes reveal-word-opacity { to { opacity: 1; } }
-    @keyframes reveal-word-blur { to { filter: blur(0); } }
+    @keyframes reveal-word-blur { to { filter: none; } }
     .intro-photos { display: contents; }
     .iphoto {
       position: absolute;
@@ -363,7 +363,8 @@
         transform: translate(-50%, -50%);
         z-index: 2;
         padding: 0;
-        font-size: clamp(26px, 7.2vw, 32px);
+        font-size: clamp(32px, 8.8vw, 40px);
+        letter-spacing: -2px;
       }
 
       .intro-scroll-arrow {
@@ -400,14 +401,16 @@
     @media (max-width: 860px) {
       /* ancla para la flechita de scroll — mismo tratamiento que la intro */
       .s2-section { position: relative; }
+      .s2-headline { letter-spacing: -2px; }
     }
     .s2-copy { max-width: 900px; width: 100%; }
     .s2-headline {
       /* mismo estilo que .intro-statement/.hero-title (800 / -3px) — pedido explícito de Marti */
-      font-size: clamp(24px, 3.6vw, 46px);
+      font-size: clamp(32px, 4.2vw, 56px);
       font-weight: 800;
-      line-height: 1.22;
+      line-height: 1.16;
       letter-spacing: -3px;
+      text-wrap: balance;
       margin-bottom: 14px;
     }
     .s2-subhead {
@@ -417,8 +420,8 @@
       margin-bottom: 24px;
     }
     .s2-body {
-      max-width: 760px;
-      font-size: clamp(17px, 1.8vw, 20px);
+      max-width: 820px;
+      font-size: clamp(19px, 1.9vw, 24px);
       font-weight: 400;
       letter-spacing: -0.2px;
       line-height: 1.5;
@@ -429,8 +432,7 @@
        y arranca recién cuando el título YA TERMINÓ de aparecer, no antes — acá al revés que en la
        intro 1 (ahí las fotos arrancan mientras el título todavía se revela): con sólo 2 elementos en
        juego (título + un párrafo) se lee mejor un orden estricto, título primero del todo, texto
-       después. 2.1s cubre el reveal completo del título en los dos idiomas (ES 6 palabras termina a
-       los 1.95s, EN 8 palabras a los 2.05s — el delay/duración de `.reveal-word` está en el propio
+       después. 0.8s: el título (hasta 1s en total) ya se lee entero cuando entra el texto — el delay/duración de `.reveal-word` está en el propio
        IIFE de `#s2` más abajo; si cambia la cantidad de palabras del headline en cualquier idioma,
        recalcular este delay). Gateado por prefers-reduced-motion: si el usuario lo pide, el texto
        nunca pasa por opacity:0 y queda visible siempre.
@@ -445,7 +447,12 @@
     @media (prefers-reduced-motion: no-preference) {
       .s2-headline { opacity: 0; }
       .s2-body { opacity: 0; }
-      .s2-body.s2-reveal-play { animation: s2-body-reveal 0.6s 2.1s ease-out forwards; }
+      .s2-headline .reveal-word {
+        animation:
+          reveal-word-opacity .55s var(--delay, 0s) cubic-bezier(.4, 0, .2, 1) forwards,
+          reveal-word-blur .55s calc(var(--delay, 0s) + .08s) cubic-bezier(.4, 0, .2, 1) forwards;
+      }
+      .s2-body.s2-reveal-play { animation: s2-body-reveal 0.4s 0.8s ease-out forwards; }
       @keyframes s2-body-reveal {
         from { opacity: 0; transform: translateY(12px); }
         to   { opacity: 1; transform: translateY(0); }
@@ -549,7 +556,6 @@
       .topbar { padding: 0 22px; }
       .page-title { padding: 32px 22px 16px; }
       .hero-text { padding: 0 22px 24px; }
-      footer { padding: 22px 22px 32px; }
       .intro-placeholder { padding: 56px 32px; }
       .menu-close { margin-left: 16px; }
       .menu-item { padding-left: 22px; padding-right: 22px; }
@@ -584,7 +590,7 @@
     .pub-card--flat .card-read { color: rgba(0,0,0,0.6); }
 
     .card-subtitle {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
       line-height: 1.45;
       color: rgba(0,0,0,0.72);
@@ -632,7 +638,7 @@
     }
     .bg-lutzres h3 { color: #FFFFFF; }
     .card-read {
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--mid);
     }
@@ -643,7 +649,7 @@
       gap: 6px;
     }
     .tag {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -659,21 +665,6 @@
     .tag-visuals     { background: var(--c-visuals); }
     .tag-stakeholder { background: var(--c-stakeholder); }
 
-    /* ── FOOTER ── */
-    footer {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 26px 40px 40px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    footer a {
-      color: var(--dark);
-      text-decoration: none;
-    }
-    footer a:hover { text-decoration: underline; }
-    footer .sep { color: var(--mid); }
 
     /* ══ SIDE MENU ══ */
     .menu-backdrop {
@@ -731,9 +722,10 @@
       align-items: center;
       gap: 14px;
       padding: 22px 40px;
-      font-size: clamp(21px, 3.1vw, 33px);
-      font-weight: 400;
-      color: var(--line);
+      font-size: clamp(23px, 3.1vw, 33px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #000;
       text-decoration: none;
       border-bottom: 1.5px solid var(--line);
       transition: background 0.18s ease, padding-left 0.18s ease;
@@ -830,25 +822,27 @@
       .filters {
         flex-wrap: nowrap;
         gap: 10px;
-        padding: 14px 20px;
+        padding: 14px 0 14px 20px; /* sin aire a la derecha: las tags se cortan en el borde de la pantalla */
         top: 0;
       }
       .filters-scroll {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: var(--tag-gap, 10px); /* lo ajusta el JS para que siempre asome una tag cortada */
+        flex: 1 1 0;
+        min-width: 0;
         overflow-x: auto;
         overflow-y: visible;
         /* el outline del filtro activo (2px + 2px de offset) sale del
            borde del botón — sin este aire vertical, overflow-x:auto en
            Safari/iOS recorta igual el overflow en Y aunque diga "visible" */
-        padding: 5px 0;
+        padding: 5px 20px 5px 0;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
       .filters-scroll::-webkit-scrollbar { display: none; }
       .filter-label { flex: 0 0 auto; }
-      .filter-tag { flex: 0 0 auto; white-space: nowrap; }
+      .filter-tag { flex: 0 0 auto; white-space: nowrap; padding-inline: var(--tag-pad, 15px); }
 
       /* masonry a 2 columnas (estilo Pinterest) con menos aire que en desktop */
       .cards-grid { margin: 16px 16px 24px; padding: 0; }
@@ -877,10 +871,10 @@
       /* la bajada de los artículos quedaba del mismo tamaño que el título de
          las otras cards (14px vs 13px) — tiene que leerse claramente como
          texto secundario, más chica que cualquier título de la grilla */
-      .card-subtitle { font-size: 11px; line-height: 1.4; }
+      .card-subtitle { font-size: 12px; line-height: 1.4; }
 
       .card-tags { gap: 4px; }
-      .tag { font-size: 8px; padding: 3px 7px; letter-spacing: 0.04em; }
+      .tag { font-size: 9.5px; padding: 3px 8px; letter-spacing: 0.04em; }
     }
   </style>
 </head>
@@ -1103,13 +1097,7 @@
         </div>
       </main>
 
-      <footer>
-        <a href="https://www.linkedin.com/in/heymarts" target="_blank" rel="noopener">LinkedIn</a>
-        <span class="sep">|</span>
-        <a href="assets/martina-hirschler-cv.pdf" download>CV</a>
-        <span class="sep">|</span>
-        <a href="#work" data-i18n="footer-more">Más proyectos</a>
-      </footer>
+      <div class="site-footer" role="contentinfo"></div>
     </section>
 
   </div>
@@ -1557,8 +1545,7 @@
         'coalapay-title': 'Crypto with social impact',
         'coalapay-read': '3 mins read',
         'pepupo-title': 'Breaking gender stereotypes through play',
-        'pepupo-read': '4 mins read',
-        'footer-more': 'More projects'
+        'pepupo-read': '4 mins read'
       },
       es: {
         'intro-statement': 'Entender lo humano para construir lo complejo.',
@@ -1589,13 +1576,53 @@
         'coalapay-title': 'Cripto con impacto social',
         'coalapay-read': '3 min de lectura',
         'pepupo-title': 'Rompiendo estereotipos de género a través del juego',
-        'pepupo-read': '4 min de lectura',
-        'footer-more': 'Más proyectos'
+        'pepupo-read': '4 min de lectura'
       }
     };
   </script>
   <script src="i18n.js"></script>
+  <script src="footer.js"></script>
   <script>
+    // filtros en mobile: ajusta apenas la separación y el aire interno de las tags para que
+    // siempre haya una cortada cerca de la mitad en el borde, y se note que hay más al costado
+    (function () {
+      var box = document.querySelector('.filters-scroll');
+      if (!box) return;
+      function peek() {
+        box.style.removeProperty('--tag-gap');
+        box.style.removeProperty('--tag-pad');
+        if (getComputedStyle(box).display !== 'flex') return;
+        var items = [].slice.call(box.children), room = box.clientWidth, best = [10, 15], score = 9;
+        var w = items.map(function (c) { return c.getBoundingClientRect().width; });
+        for (var pad = 11; pad <= 19; pad++) for (var gap = 6; gap <= 16; gap++) {
+          var x = 0;
+          for (var i = 0; i < w.length; i++) {
+            var wi = w[i] + (items[i].classList.contains('filter-tag') ? (pad - 15) * 2 : 0);
+            if (x + wi > room) {
+              var seen = Math.max(0, room - x) / wi;
+              var s = Math.max(0, Math.abs(seen - 0.5) - 0.12) * 10 + Math.abs(gap - 10) * 0.05 + Math.abs(pad - 15) * 0.05;
+              if (s < score) { score = s; best = [gap, pad]; }
+              break;
+            }
+            x += wi + gap;
+          }
+        }
+        box.style.setProperty('--tag-gap', best[0] + 'px');
+        box.style.setProperty('--tag-pad', best[1] + 'px');
+      }
+      peek();
+      window.addEventListener('resize', peek);
+      document.addEventListener('i18n:changed', peek);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(peek);
+    })();
+  </script>
+  <script>
+    // al terminar el reveal, cada palabra vuelve a ser texto normal: si queda con
+    // filter/animation aplicados, algunos navegadores la dejan dibujada borrosa
+    document.addEventListener('animationend', function (e) {
+      if (e.animationName === 'reveal-word-blur') e.target.style.cssText = 'opacity:1;filter:none;animation:none';
+    });
+
     // envuelve cada palabra del statement en un span para el reveal
     // palabra por palabra (fade + blur); se re-ejecuta después de cada
     // cambio de idioma porque i18n.js pisa el innerHTML del nodo.
@@ -1629,7 +1656,7 @@
         el.style.opacity = '0'; // oculta el título viejo (ya revelado, de una vuelta anterior) antes de tocarlo
         var words = el.textContent.trim().split(/\s+/);
         el.innerHTML = words.map(function (w, i) {
-          var delay = (0.3 + i * 0.05).toFixed(2);
+          var delay = (0.05 + i * 0.04).toFixed(2);
           return '<span class="reveal-word" style="--delay:' + delay + 's">' + w + '</span>';
         }).join(' ');
         el.style.opacity = '1'; // y recién ahí lo revela — ya con los spans nuevos (opacity:0) listos para su propio fade

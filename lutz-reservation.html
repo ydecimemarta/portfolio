@@ -184,9 +184,10 @@
       align-items: center;
       gap: 14px;
       padding: 22px 40px;
-      font-size: clamp(21px, 3.1vw, 33px);
-      font-weight: 400;
-      color: var(--home-line);
+      font-size: clamp(23px, 3.1vw, 33px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #000;
       text-decoration: none;
       border-bottom: 1.5px solid var(--home-line);
       transition: background 0.18s ease, padding-left 0.18s ease;
@@ -301,7 +302,7 @@
     .body-copy { margin-top: 8px; }
 
     .body-copy p {
-      font-size: 19px;
+      font-size: 22px;
       line-height: 1.75;
       color: var(--body-ink);
       letter-spacing: -0.1px;
@@ -318,7 +319,7 @@
     }
 
     .body-copy h2 {
-      font-size: 27px;
+      font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.25;
@@ -365,37 +366,13 @@
       display: block;
     }
     .img-caption {
-      font-size: 13px;
+      font-size: 16px;
       font-style: italic;
       color: var(--mid);
       text-align: center;
       margin-bottom: 40px;
     }
 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--dark);
-      height: 180px;
-      box-sizing: border-box;
-      padding: 0 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      border-radius: 24px 24px 0 0;
-    }
-    footer a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      opacity: 0.7;
-      transition: opacity 0.2s;
-    }
-    footer a:hover { opacity: 1; }
-    footer .sep { color: rgba(255,255,255,0.3); font-size: 13px; }
 
     /* ── LIGHTBOX ── */
     .cover-slot img, .img-real img {
@@ -470,9 +447,8 @@
       .hero-sub { font-size: clamp(18px, 5vw, 28px); }
       .article { padding: 40px 20px 48px; }
       .lede::first-letter { font-size: 54px; }
-      .body-copy p { font-size: 18px; line-height: 1.6; }
-      .body-copy h2 { font-size: 23px; margin: 44px 0 18px; }
-      footer { padding: 0 20px; gap: 16px; border-radius: 16px 16px 0 0; }
+      .body-copy p { font-size: 20px; line-height: 1.55; }
+      .body-copy h2 { font-size: 27px; margin: 44px 0 18px; }
     }
   </style>
 </head>
@@ -619,13 +595,7 @@
     </a>
   </nav>
 
-  <footer>
-    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-    <span class="sep">|</span>
-    <a href="#">CV</a>
-    <span class="sep">|</span>
-    <a href="index.html" data-i18n="footer-more">More projects</a>
-  </footer>
+  <div class="site-footer" role="contentinfo"></div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
@@ -672,8 +642,7 @@
         'h2-3': 'Why it mattered',
         'p9': 'This experiment became my favorite example when <strong>talking to leadership about UX Writing</strong>. It showed that <strong>words are not decoration</strong>. They shape expectations, influence trust, and sometimes unlock measurable business impact.',
         'p10': 'It was a one-story implementation that had a direct impact on revenue.',
-        'p11': 'In the end, changing a button is rarely the story. Understanding why that button matters is.',
-        'footer-more': 'More projects'
+        'p11': 'In the end, changing a button is rarely the story. Understanding why that button matters is.'
       },
       es: {
         'nav-prev': 'Proyecto anterior',
@@ -697,12 +666,12 @@
         'h2-3': 'Por qué importó',
         'p9': 'Este experimento se volvió mi ejemplo favorito para <strong>hablar con liderazgo sobre UX Writing</strong>. Mostró que <strong>las palabras no son decoración</strong>. Moldean expectativas, influyen en la confianza y, a veces, desbloquean un impacto de negocio medible.',
         'p10': 'Fue una implementación de 1 story que impactó directo en el revenue.',
-        'p11': 'Al final, cambiar un botón rara vez es la historia. Entender por qué ese botón importa, sí lo es.',
-        'footer-more': 'Más proyectos'
+        'p11': 'Al final, cambiar un botón rara vez es la historia. Entender por qué ese botón importa, sí lo es.'
       }
     };
   </script>
   <script src="i18n.js"></script>
+  <script src="footer.js"></script>
 
   <script>
     (function () {

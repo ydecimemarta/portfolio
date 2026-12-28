@@ -3,7 +3,7 @@
 (function () {
   var MAIL = 'hello@martina.com.ar';
   var CV = new URL('assets/martina-hirschler-cv.pdf', document.currentScript.src).href;
-  var LINKEDIN = 'https://www.linkedin.com/in/heymarts';
+  var LINKEDIN = 'https://www.linkedin.com/in/heymartina';
   var TXT = {
     en: { cv: 'Download CV', copy: 'Copy ' + MAIL, done: MAIL + ' copied to your clipboard' },
     es: { cv: 'Descargar CV', copy: 'Copiar ' + MAIL, done: MAIL + ' se copió al portapapeles' }
